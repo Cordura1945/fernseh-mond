@@ -19,9 +19,9 @@ export default {
     const u = new URL(req.url), b = () => env.BRUECKE.get(env.BRUECKE.idFromName("tv"));
     if (req.method === "GET" && u.pathname === "/") {
       const s = await b().stand(), z = (ok, t) => `<li>${ok ? "✅" : "⬜️"} ${t}</li>`;
-      return new Response(`<!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>Fernseh Mond</title>
+      return new Response(`<!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>Luna Control</title>
 <style>body{background:#0b1c26;color:#fff;font:18px/1.6 system-ui;margin:0;padding:32px;max-width:560px}ul{list-style:none;padding:0}p{color:#b4c6d6}</style>
-<h1>🌙 Fernseh Mond</h1><ul>${z(true, "Brücke läuft")}${z(s.tv, "Fernseher gekoppelt")}${z(s.da, "Fernseher ist gerade erreichbar")}${z(s.alexa, "Alexa gekoppelt")}</ul>
+<h1>🌙 Luna Control</h1><ul>${z(true, "Brücke läuft")}${z(s.tv, "Fernseher gekoppelt")}${z(s.da, "Fernseher ist gerade erreichbar")}${z(s.alexa, "Alexa gekoppelt")}</ul>
 <p>Adresse für den Fernseher:<br>${u.origin}</p><p>Adresse für den Alexa-Skill:<br>${u.origin}/alexa</p></html>`, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
     }
     if (req.method !== "POST") return text("Nicht gefunden", 404);
@@ -77,7 +77,7 @@ Heute ist ${new Date().toLocaleString("de-DE", { timeZone: "Europe/Berlin", date
 Der Satz kommt aus einer Spracherkennung und kann Hörfehler enthalten. Antworte NUR mit einem JSON-Objekt: {"art":"...","wert":"..."}
 art ist genau eines davon:
 - "sender": einen Fernsehsender einschalten, wert = Name des Senders
-- "app": eine App öffnen, wert = eine von: ${apps.join(", ") || "Mini-IPTV"}, Mini-Launcher
+- "app": eine App öffnen, wert = eine von: ${apps.join(", ") || "Luna IPTV"}, Mini-Launcher
 - "film" oder "serie": abspielen, wert = Titel
 - "suche": im Fernsehprogramm, in Filmen und Serien suchen, wert = ein bis drei Suchwörter
 - "jetzt": was gerade läuft, wert = Sender oder leer

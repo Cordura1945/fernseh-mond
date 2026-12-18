@@ -40,10 +40,10 @@ export const schluessel = (s) => { // "Sat eins", "SAT.1" und "sat 1" sollen gle
   return t;
 };
 
-const APP_NAMEN = { netflix: ["netflix"], youtube: ["youtube", "jutjub"], primevideo: ["prime", "amazonprime", "amazonvideo", "amazon"], rtlplus: ["rtlplus"], miniiptv: ["miniiptv", "iptv", "iptvapp", "miniiptvapp"],
+const APP_NAMEN = { netflix: ["netflix"], youtube: ["youtube", "jutjub"], primevideo: ["prime", "amazonprime", "amazonvideo", "amazon"], rtlplus: ["rtlplus"], miniiptv: ["miniiptv", "iptv", "iptvapp", "miniiptvapp", "lunaiptv", "lunaiptvapp", "luna"],
   hdmi: ["hdmi"], lgstore: ["store", "appstore"], einstellungen: ["einstellungen", "lgeinstellungen"], homebrew: ["homebrewchannel"] };
 
-const SCHOEN = { netflix: "Netflix", youtube: "YouTube", primevideo: "Prime Video", rtlplus: "RTL+", miniiptv: "Mini-IPTV", hdmi: "HDMI", lgstore: "LG Store", einstellungen: "Einstellungen", homebrew: "Homebrew" };
+const SCHOEN = { netflix: "Netflix", youtube: "YouTube", primevideo: "Prime Video", rtlplus: "RTL+", miniiptv: "Luna IPTV", hdmi: "HDMI", lgstore: "LG Store", einstellungen: "Einstellungen", homebrew: "Homebrew" };
 
 export function findeApp(name, apps) {
   const k = schluessel(name.replace(/^(die|das|den|der) /, "").replace(/ ?app$/, ""));
@@ -65,7 +65,7 @@ export function verstehe(roh, apps = []) {
   t = t.replace(/\b(bitte|mal|doch|eben|schnell)\b/g, " ").replace(/\s+/g, " ").trim()
     .replace(/^(kannst|könntest|würdest) du (mir )?/, "").replace(/^(ich (will|möchte|würde gern|würde gerne) )/, "")
     .replace(/^(dass|das) (er|du) (soll )?/, "").replace(/^(er|du) soll(st)? /, "")
-    .replace(/ (im|in|in der|über|mit|auf) (der |dem )?mini[- ]?(iptv|i p t v)( app)?/, "").replace(/ (auf|an) dem (fernseher|tv)| am (fernseher|tv)/, "").trim();
+    .replace(/ (im|in|in der|über|mit|auf) (der |dem )?(mini|luna)[- ]?(iptv|i p t v)( app)?/, "").replace(/ (auf|an) dem (fernseher|tv)| am (fernseher|tv)/, "").trim();
   if (!t) return null;
   let m;
 
